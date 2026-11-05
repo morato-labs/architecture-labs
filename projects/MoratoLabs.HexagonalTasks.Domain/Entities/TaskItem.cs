@@ -18,13 +18,12 @@ namespace MoratoLabs.HexagonalTasks.Domain.Entities
             {
                 throw new ArgumentNullException("O nome é obrigatório", nameof(Title));
 
-                Id = Guid.NewGuid();
-                Title = Title.Trim();
-                IsComplete = false;
-                CreatAt = DateTimeOffset.UtcNow;
-
-
             }
+
+            Id = Guid.NewGuid();
+            Title = Title.Trim();
+            IsComplete = false;
+            CreatAt = DateTimeOffset.UtcNow;
         }
 
         public void Complete()
