@@ -7,8 +7,8 @@ namespace MoratoLabs.HexagonalTasks.Domain.Entities
 
         public Guid Id { get; }
         public string Title { get;}
-        public bool IsComplete { get; private set; }
-        public DateTimeOffset CreatAt { get; }
+        public bool IsCompleted { get; private set; }
+        public DateTimeOffset CreatedAt { get; }
 
 
 
@@ -16,19 +16,19 @@ namespace MoratoLabs.HexagonalTasks.Domain.Entities
         {
             if (string.IsNullOrWhiteSpace(Title))
             {
-                throw new ArgumentNullException("O nome é obrigatório", nameof(Title));
+                throw new ArgumentException("O nome é obrigatório", nameof(Title));
 
             }
 
             Id = Guid.NewGuid();
-            Title = Title.Trim();
-            IsComplete = false;
-            CreatAt = DateTimeOffset.UtcNow;
+            this.Title = Title.Trim();
+            IsCompleted = false;
+            CreatedAt = DateTimeOffset.UtcNow;
         }
 
         public void Complete()
         {
-            IsComplete = true;
+            IsCompleted = true;
         }
 
     }
