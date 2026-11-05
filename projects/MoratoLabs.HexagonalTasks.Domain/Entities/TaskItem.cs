@@ -6,7 +6,7 @@ namespace MoratoLabs.HexagonalTasks.Domain.Entities
     {
 
         public Guid Id { get; }
-        public string Title { get; set; }
+        public string Title { get;}
         public bool IsComplete { get; private set; }
         public DateTimeOffset CreatAt { get; }
 
