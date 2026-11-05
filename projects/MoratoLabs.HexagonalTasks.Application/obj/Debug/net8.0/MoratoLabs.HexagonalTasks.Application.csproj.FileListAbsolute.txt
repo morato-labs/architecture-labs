@@ -1,0 +1,16 @@
+C:\Ari\Projeto_Git\architecture-labs\projects\MoratoLabs.HexagonalTasks.Application\bin\Debug\net8.0\MoratoLabs.HexagonalTasks.Application.deps.json
+C:\Ari\Projeto_Git\architecture-labs\projects\MoratoLabs.HexagonalTasks.Application\bin\Debug\net8.0\MoratoLabs.HexagonalTasks.Application.dll
+C:\Ari\Projeto_Git\architecture-labs\projects\MoratoLabs.HexagonalTasks.Application\bin\Debug\net8.0\MoratoLabs.HexagonalTasks.Application.pdb
+C:\Ari\Projeto_Git\architecture-labs\projects\MoratoLabs.HexagonalTasks.Application\bin\Debug\net8.0\MoratoLabs.HexagonalTasks.Domain.dll
+C:\Ari\Projeto_Git\architecture-labs\projects\MoratoLabs.HexagonalTasks.Application\bin\Debug\net8.0\MoratoLabs.HexagonalTasks.Domain.pdb
+C:\Ari\Projeto_Git\architecture-labs\projects\MoratoLabs.HexagonalTasks.Application\obj\Debug\net8.0\MoratoLabs.HexagonalTasks.Application.csproj.AssemblyReference.cache
+C:\Ari\Projeto_Git\architecture-labs\projects\MoratoLabs.HexagonalTasks.Application\obj\Debug\net8.0\MoratoLabs.HexagonalTasks.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Ari\Projeto_Git\architecture-labs\projects\MoratoLabs.HexagonalTasks.Application\obj\Debug\net8.0\MoratoLabs.HexagonalTasks.Application.AssemblyInfoInputs.cache
+C:\Ari\Projeto_Git\architecture-labs\projects\MoratoLabs.HexagonalTasks.Application\obj\Debug\net8.0\MoratoLabs.HexagonalTasks.Application.AssemblyInfo.cs
+C:\Ari\Projeto_Git\architecture-labs\projects\MoratoLabs.HexagonalTasks.Application\obj\Debug\net8.0\MoratoLabs.HexagonalTasks.Application.csproj.CoreCompileInputs.cache
+C:\Ari\Projeto_Git\architecture-labs\projects\MoratoLabs.HexagonalTasks.Application\obj\Debug\net8.0\MoratoLabs.HexagonalTasks.Application.sourcelink.json
+C:\Ari\Projeto_Git\architecture-labs\projects\MoratoLabs.HexagonalTasks.Application\obj\Debug\net8.0\MoratoLa.19C446D4.Up2Date
+C:\Ari\Projeto_Git\architecture-labs\projects\MoratoLabs.HexagonalTasks.Application\obj\Debug\net8.0\MoratoLabs.HexagonalTasks.Application.dll
+C:\Ari\Projeto_Git\architecture-labs\projects\MoratoLabs.HexagonalTasks.Application\obj\Debug\net8.0\refint\MoratoLabs.HexagonalTasks.Application.dll
+C:\Ari\Projeto_Git\architecture-labs\projects\MoratoLabs.HexagonalTasks.Application\obj\Debug\net8.0\MoratoLabs.HexagonalTasks.Application.pdb
+C:\Ari\Projeto_Git\architecture-labs\projects\MoratoLabs.HexagonalTasks.Application\obj\Debug\net8.0\ref\MoratoLabs.HexagonalTasks.Application.dll

@@ -1,0 +1,6 @@
+@MoratoLabs.HexagonalTasks.Api_HostAddress = http://localhost:5291
+
+GET {{MoratoLabs.HexagonalTasks.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

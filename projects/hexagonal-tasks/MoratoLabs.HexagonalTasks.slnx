@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../MoratoLabs.HexagonalTasks.Api/MoratoLabs.HexagonalTasks.Api.csproj" Id="58bc9136-10db-453d-85f8-05f92e4264f7" />
+  <Project Path="../MoratoLabs.HexagonalTasks.Application/MoratoLabs.HexagonalTasks.Application.csproj" Id="4e0e29d4-5c19-429e-be76-9e74dfe3b71b" />
+  <Project Path="../MoratoLabs.HexagonalTasks.Domain/MoratoLabs.HexagonalTasks.Domain.csproj" Id="efa7454c-0877-44a9-9495-37d5c5893f53" />
+  <Project Path="../MoratoLabs.HexagonalTasks.Infrastructure/MoratoLabs.HexagonalTasks.Infrastructure.csproj" Id="d06bf434-9e77-4a4f-b07d-0304155f8ebb" />
+</Solution>

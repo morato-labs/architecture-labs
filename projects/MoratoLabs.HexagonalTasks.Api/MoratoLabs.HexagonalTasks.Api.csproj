@@ -10,4 +10,9 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\MoratoLabs.HexagonalTasks.Application\MoratoLabs.HexagonalTasks.Application.csproj" />
+    <ProjectReference Include="..\MoratoLabs.HexagonalTasks.Infrastructure\MoratoLabs.HexagonalTasks.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>
