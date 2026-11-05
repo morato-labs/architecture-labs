@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MoratoLabs.HexagonalTasks.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3da6da61b471b2a947dd2f23a05247474370dba0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a74cb605f22b6388c656dc7a07bd1130e45939c5")]
 [assembly: System.Reflection.AssemblyProductAttribute("MoratoLabs.HexagonalTasks.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MoratoLabs.HexagonalTasks.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
