@@ -4,4 +4,5 @@
   <Project Path="../MoratoLabs.HexagonalTasks.Domain.Tests/MoratoLabs.HexagonalTasks.Domain.Tests.csproj" Id="3792faf7-6bc5-4662-a5b3-36f83d8f54ed" />
   <Project Path="../MoratoLabs.HexagonalTasks.Domain/MoratoLabs.HexagonalTasks.Domain.csproj" Id="efa7454c-0877-44a9-9495-37d5c5893f53" />
   <Project Path="../MoratoLabs.HexagonalTasks.Infrastructure/MoratoLabs.HexagonalTasks.Infrastructure.csproj" Id="d06bf434-9e77-4a4f-b07d-0304155f8ebb" />
+  <Project Path="MoratoLabs.HexagonalTasks.Application.Tests/MoratoLabs.HexagonalTasks.Application.Tests.csproj" Id="b47ef95c-70b8-4ab1-ae2b-2066899849a6" />
 </Solution>
