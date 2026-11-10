@@ -37,6 +37,12 @@ namespace MoratoLabs.HexagonalTasks.Application.Tests
                 SavedTask = task;
                 return Task.CompletedTask;
             }
+
+            public Task<IReadOnlyList<TaskItem>> GetAllAsync(CancellationToken cancellationToken = default)
+            {
+                return Task.FromResult<IReadOnlyList<TaskItem>>(
+                    Array.Empty<TaskItem>());
+            }
         }
     }
 }
