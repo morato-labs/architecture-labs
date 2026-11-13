@@ -11,6 +11,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="xunit.abstractions" Version="2.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\MoratoLabs.HexagonalTasks.Domain\MoratoLabs.HexagonalTasks.Domain.csproj" />
   </ItemGroup>
 

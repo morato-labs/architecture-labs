@@ -1,8 +1,10 @@
 ﻿using MoratoLabs.HexagonalTasks.Application.Ports;
+using MoratoLabs.HexagonalTasks.Application.UseCases;
 using MoratoLabs.HexagonalTasks.Domain.Entities;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using Xunit;
 
 namespace MoratoLabs.HexagonalTasks.Application.UseCases
 {
