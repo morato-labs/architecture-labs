@@ -33,6 +33,12 @@ namespace MoratoLabs.HexagonalTasks.Application.Tests
             {
                 return Task.FromResult(_tasks);
             }
+
+            public Task<TaskItem?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
+            {
+                var task = _tasks.FirstOrDefault(item => item.Id == id);
+                return Task.FromResult(task);
+            }
         }
 
         [Fact]
@@ -49,6 +55,6 @@ namespace MoratoLabs.HexagonalTasks.Application.Tests
 
         }
 
-
+        
     }
 }

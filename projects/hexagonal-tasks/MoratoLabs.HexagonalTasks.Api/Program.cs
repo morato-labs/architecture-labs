@@ -15,6 +15,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddSingleton<ITaskRepository, InMemoryTaskRepository>();
 builder.Services.AddScoped<CreateTask>();
 builder.Services.AddScoped<ListTasks>();
+builder.Services.AddScoped<CompleteTask>();
 
 var app = builder.Build();
 

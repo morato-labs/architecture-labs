@@ -24,5 +24,11 @@ namespace MoratoLabs.HexagonalTasks.Infrastructure
             IReadOnlyList<TaskItem> tasks = _tasks.AsReadOnly();
             return Task.FromResult(tasks);
         }
+
+        public Task<TaskItem?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
+        {
+            var task = _tasks.Find(item => item.Id == id);
+            return Task.FromResult(task);
+        }
     }
 }

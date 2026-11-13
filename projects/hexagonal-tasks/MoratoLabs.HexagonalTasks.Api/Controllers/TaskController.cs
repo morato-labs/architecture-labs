@@ -13,10 +13,13 @@ namespace MoratoLabs.HexagonalTasks.Api.Controllers
         private readonly CreateTask _createTask;
         private readonly ListTasks _listTasks;
 
-        public TaskController(CreateTask createTask, ListTasks listTasks)
+        private readonly CompleteTask _completeTask;
+
+        public TaskController(CreateTask createTask, ListTasks listTasks, CompleteTask completeTask)
         {
             _createTask = createTask;
             _listTasks = listTasks;
+            _completeTask = completeTask;
         }
 
         [HttpPost]
@@ -34,5 +37,18 @@ namespace MoratoLabs.HexagonalTasks.Api.Controllers
             return Ok(tasks);
         }
 
+
+        [HttpPut("{id:guid}/complete")]
+        public async Task<ActionResult<TaskItem>> Complete(Guid id, CancellationToken cancellationToken)
+        {
+            var task = await _completeTask.ExecuteAsync(id, cancellationToken);
+
+            if (task is null)
+            {
+                return NotFound();
+            }
+
+            return Ok(task);
+        }
     }
 }
