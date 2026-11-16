@@ -16,6 +16,7 @@ builder.Services.AddSingleton<ITaskRepository, InMemoryTaskRepository>();
 builder.Services.AddScoped<CreateTask>();
 builder.Services.AddScoped<ListTasks>();
 builder.Services.AddScoped<CompleteTask>();
+builder.Services.AddScoped<DeleteTask>();
 
 var app = builder.Build();
 

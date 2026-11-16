@@ -19,6 +19,8 @@ namespace MoratoLabs.HexagonalTasks.Application.Ports
         Task<IReadOnlyList<TaskItem>> GetAllAsync(CancellationToken cancellationToken = default);
 
         Task<TaskItem?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
+
+        Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default);
     }
 
     

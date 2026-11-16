@@ -15,11 +15,14 @@ namespace MoratoLabs.HexagonalTasks.Api.Controllers
 
         private readonly CompleteTask _completeTask;
 
-        public TaskController(CreateTask createTask, ListTasks listTasks, CompleteTask completeTask)
+        private readonly DeleteTask _deleteTask;
+
+        public TaskController(CreateTask createTask, ListTasks listTasks, CompleteTask completeTask, DeleteTask deleteTask)
         {
             _createTask = createTask;
             _listTasks = listTasks;
             _completeTask = completeTask;
+            _deleteTask = deleteTask;
         }
 
         [HttpPost]
@@ -49,6 +52,19 @@ namespace MoratoLabs.HexagonalTasks.Api.Controllers
             }
 
             return Ok(task);
+        }
+
+        [HttpDelete("{id:guid}")]
+        public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
+        {
+            var deleted = await _deleteTask.ExecuteAsync(id, cancellationToken);
+
+            if (!deleted)
+            {
+                return NotFound();
+            }
+
+            return NoContent();
         }
     }
 }

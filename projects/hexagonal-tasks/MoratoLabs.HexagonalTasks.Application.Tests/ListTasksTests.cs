@@ -39,6 +39,11 @@ namespace MoratoLabs.HexagonalTasks.Application.Tests
                 var task = _tasks.FirstOrDefault(item => item.Id == id);
                 return Task.FromResult(task);
             }
+
+            public Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default)
+            {
+                return Task.FromResult(false);
+            }
         }
 
         [Fact]
@@ -54,6 +59,8 @@ namespace MoratoLabs.HexagonalTasks.Application.Tests
             Assert.Same(expectedTask, result[0]);
 
         }
+
+
 
         
     }

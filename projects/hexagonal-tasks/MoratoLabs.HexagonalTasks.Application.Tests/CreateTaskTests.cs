@@ -49,6 +49,11 @@ namespace MoratoLabs.HexagonalTasks.Application.Tests
                 TaskItem? task = SavedTask?.Id == id ? SavedTask : null;
                 return Task.FromResult(task);
             }
+
+            public Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default)
+            {
+                return Task.FromResult(false);
+            }
         }
     }
 }
