@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="MoratoLabs.HexagonalTasks.Api/MoratoLabs.HexagonalTasks.Api.csproj" />
+  <Project Path="MoratoLabs.HexagonalTasks.Application.Tests/MoratoLabs.HexagonalTasks.Application.Tests.csproj" />
+  <Project Path="MoratoLabs.HexagonalTasks.Application/MoratoLabs.HexagonalTasks.Application.csproj" />
+  <Project Path="MoratoLabs.HexagonalTasks.Domain.Tests/MoratoLabs.HexagonalTasks.Domain.Tests.csproj" />
+  <Project Path="MoratoLabs.HexagonalTasks.Domain/MoratoLabs.HexagonalTasks.Domain.csproj" />
+  <Project Path="MoratoLabs.HexagonalTasks.Infrastructure/MoratoLabs.HexagonalTasks.Infrastructure.csproj" />
+</Solution>

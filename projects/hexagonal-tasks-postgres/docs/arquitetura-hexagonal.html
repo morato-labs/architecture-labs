@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfólio técnico: API de tarefas com arquitetura hexagonal em C# e ASP.NET Core.">
+<title>HexagonalTasks — Arquitetura Hexagonal</title>
+<style>
+  :root { --ink:#172333; --muted:#526174; --line:#d9e1e9; --paper:#fff; --canvas:#edf1f5; --navy:#12304a; --blue:#2673a8; --teal:#13857e; --gold:#d28b27; --pale:#f4f8fb; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--canvas); color:var(--ink); font:15px/1.58 "Segoe UI",Arial,sans-serif; }
+  main { width:min(210mm,100%); margin:24px auto; background:var(--paper); box-shadow:0 10px 34px #14273a18; }
+  article { padding:19mm 18mm; }
+  .cover { min-height:257mm; display:flex; flex-direction:column; justify-content:space-between; color:white; background:linear-gradient(145deg,#10283e,#174662 70%,#197d7b); }
+  .eyebrow { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#a9d8d9; font-weight:700; }
+  h1 { margin:.65em 0 .25em; font-size:43px; line-height:1.08; letter-spacing:-.035em; }
+  .cover .subtitle { max-width:560px; color:#deebf2; font-size:20px; line-height:1.45; }
+  .cover-mark { width:100%; max-width:600px; margin:16px 0; }
+  .cover-meta { border-top:1px solid #ffffff55; padding-top:14px; color:#d4e3ec; font-size:13px; }
+  h2 { color:var(--navy); margin:0 0 14px; font-size:27px; line-height:1.2; letter-spacing:-.02em; }
+  h3 { color:var(--navy); font-size:17px; margin:23px 0 7px; }
+  p { margin:0 0 12px; }
+  .lead { font-size:17px; line-height:1.65; color:#293b4e; }
+  .kicker { color:var(--teal); font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .page { page-break-before:always; break-before:page; }
+  .section-head { border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:22px; }
+  .callout { border-left:4px solid var(--teal); background:#eff8f7; padding:13px 16px; margin:18px 0; color:#24464a; }
+  .callout strong { color:#146a66; }
+  .diagram { border:1px solid var(--line); border-radius:12px; padding:12px; background:#fbfdff; margin:17px 0 8px; }
+  .diagram svg { display:block; width:100%; height:auto; }
+  figcaption { color:var(--muted); font-size:12px; margin-top:8px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0; }
+  .card { background:var(--pale); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .card h3 { margin:0 0 5px; font-size:15px; }
+  .card p { font-size:13px; margin:0; color:#425267; }
+  code { font-family:Consolas,"SFMono-Regular",monospace; font-size:.9em; color:#173e5a; overflow-wrap:anywhere; }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#10283e; color:#ecf5f9; padding:13px 15px; border-radius:8px; font:12px/1.5 Consolas,monospace; }
+  .steps { counter-reset:step; list-style:none; padding:0; margin:14px 0; }
+  .steps li { position:relative; padding:0 0 14px 42px; }
+  .steps li::before { counter-increment:step; content:counter(step); position:absolute; left:0; top:0; width:27px; height:27px; border-radius:50%; background:#dceef3; color:#155776; display:grid; place-items:center; font-size:12px; font-weight:700; }
+  .note { color:var(--muted); font-size:12px; }
+  .footer { border-top:1px solid var(--line); margin-top:26px; padding-top:10px; color:#718094; font-size:11px; display:flex; justify-content:space-between; }
+  @page { size:A4; margin:0; }
+  @media print { body { background:white; } main { width:auto; margin:0; box-shadow:none; } article { min-height:297mm; padding:18mm 18mm 16mm; } .cover { min-height:297mm; } .page { page-break-before:always; break-before:page; } .diagram,.card,pre { break-inside:avoid; } }
+  @media screen and (max-width:700px) { main { margin:0; } article { padding:32px 24px; } .cover { min-height:90vh; } h1 { font-size:36px; } .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+<article class="cover">
+  <div>
+    <div class="eyebrow">Morato Labs · Architecture Labs</div>
+    <h1>HexagonalTasks</h1>
+    <p class="subtitle">Uma API de tarefas como demonstração prática de arquitetura hexagonal, separação de responsabilidades e evolução do núcleo de software.</p>
+    <svg class="cover-mark" viewBox="0 0 620 220" role="img" aria-label="Representação visual do núcleo cercado por portas e adaptadores">
+      <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#69d5cb"/><stop offset="1" stop-color="#7cb8ed"/></linearGradient></defs>
+      <g fill="none" stroke="url(#g)" stroke-width="2">
+        <path d="M310 34 395 82 395 148 310 196 225 148 225 82Z" opacity=".9"/>
+        <path d="M310 52 378 91 378 139 310 178 242 139 242 91Z" opacity=".45"/>
+        <path d="M225 82 120 42M225 148 120 178M395 82 500 42M395 148 500 178" stroke-dasharray="5 6"/>
+      </g>
+      <g fill="#d8f2f1" font-family="Segoe UI,Arial" text-anchor="middle">
+        <text x="310" y="102" font-size="16" font-weight="700">NÚCLEO</text><text x="310" y="126" font-size="13">Domínio + Aplicação</text>
+        <text x="83" y="39" font-size="13">API HTTP</text><text x="82" y="183" font-size="13">Testes</text>
+        <text x="535" y="39" font-size="13">Repositório</text><text x="535" y="183" font-size="13">PostgreSQL*</text>
+      </g>
+      <text x="310" y="216" fill="#a9d8d9" font-size="11" text-anchor="middle" font-family="Segoe UI,Arial">* possibilidade de evolução; não implementado nesta versão</text>
+    </svg>
+  </div>
+  <div class="cover-meta">Portfólio técnico · C# · ASP.NET Core .NET 8 · xUnit<br>Versão descrita: repositório em memória, operações CRUD essenciais e testes unitários</div>
+</article>
+
+<article class="page">
+  <div class="section-head"><div class="kicker">01 · Fundamentos e propósito</div><h2>DDD e arquitetura hexagonal</h2></div>
+  <p class="lead">Domain-Driven Design (DDD) e arquitetura hexagonal são abordagens complementares, mas não equivalentes. DDD orienta a compreensão e a modelagem do domínio do problema: seus conceitos, regras e comportamentos centrais. A arquitetura hexagonal organiza o software para proteger o domínio e os casos de uso de detalhes externos, como HTTP, banco de dados e frameworks. Neste projeto, <code>TaskItem</code> representa um conceito do domínio e concentra a regra de conclusão; os casos de uso expressam ações da aplicação; e portas e adaptadores conectam esse núcleo à API e à persistência. O projeto aplica ideias de DDD em escopo reduzido: não pretende implementar DDD estratégico completo nem todos os padrões táticos.</p>
+  <div class="grid">
+    <section class="card"><h3>DDD estratégico</h3><p>Trata da compreensão do domínio em escala mais ampla: subdomínios, limites de contexto e relações entre modelos e equipes. Esse mapeamento não é necessário para o domínio didático e pequeno desta API.</p></section>
+    <section class="card"><h3>DDD tático</h3><p>Trata da modelagem dentro de um contexto, com conceitos como entidades, objetos de valor, agregados, serviços e eventos de domínio. <code>TaskItem</code>, com identidade e comportamento, é uma aplicação simples de modelagem tática.</p></section>
+  </div>
+  <h3>Objetivo do projeto</h3>
+  <p>Este projeto demonstra a aplicação prática de princípios da arquitetura hexagonal em uma API desenvolvida com C# e ASP.NET Core. A solução separa regras de domínio, casos de uso, contratos de persistência e detalhes de infraestrutura, conectando-os por injeção de dependência. Os testes unitários e a implementação substituível do repositório evidenciam competências em modelagem de domínio, desacoplamento, organização de responsabilidades e evolução arquitetural. O foco está em mostrar como o núcleo da aplicação pode permanecer independente de tecnologias de entrada e persistência.</p>
+  <div class="callout"><strong>Questão arquitetural:</strong> como manter as ações e regras da aplicação independentes do protocolo HTTP e da tecnologia usada para armazenar tarefas?</div>
+  <div class="footer"><span>HexagonalTasks · Arquitetura e decisões</span><span>Morato Labs</span></div>
+</article>
+
+<article class="page">
+  <div class="section-head"><div class="kicker">02 · Estrutura</div><h2>Como a arquitetura aparece no código</h2></div>
+  <p>A solução está organizada em quatro projetos. As pastas ajudam a localizar responsabilidades; a arquitetura, porém, é demonstrada principalmente pelas dependências entre os projetos e pelo caminho percorrido pelas operações.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 900 470" role="img" aria-label="Diagrama dos quatro projetos e relações de dependência">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#426477"/></marker></defs>
+      <rect x="300" y="30" width="300" height="100" rx="15" fill="#eaf2f7" stroke="#86a6ba" stroke-width="2"/>
+      <text x="450" y="66" text-anchor="middle" font-size="22" font-weight="700" fill="#12304a">Api</text>
+      <text x="450" y="94" text-anchor="middle" font-size="15" fill="#425267">TaskController · Program.cs · HTTP/DI</text>
+      <rect x="300" y="190" width="300" height="130" rx="15" fill="#e7f5f3" stroke="#57a79f" stroke-width="2"/>
+      <text x="450" y="228" text-anchor="middle" font-size="22" font-weight="700" fill="#145a58">Application</text>
+      <text x="450" y="256" text-anchor="middle" font-size="15" fill="#355c60">UseCases · Create/List/Complete/Delete</text>
+      <rect x="342" y="271" width="216" height="32" rx="8" fill="#fff" stroke="#95c8c3"/>
+      <text x="450" y="292" text-anchor="middle" font-size="14" fill="#145a58">Port: ITaskRepository</text>
+      <rect x="40" y="190" width="215" height="130" rx="15" fill="#fff4df" stroke="#d9a347" stroke-width="2"/>
+      <text x="147" y="228" text-anchor="middle" font-size="22" font-weight="700" fill="#79500f">Domain</text>
+      <text x="147" y="258" text-anchor="middle" font-size="15" fill="#665639">TaskItem</text>
+      <text x="147" y="283" text-anchor="middle" font-size="13" fill="#665639">identidade e regra Complete()</text>
+      <rect x="645" y="190" width="215" height="130" rx="15" fill="#f0eaff" stroke="#9b84c7" stroke-width="2"/>
+      <text x="752" y="228" text-anchor="middle" font-size="22" font-weight="700" fill="#4d3d72">Infrastructure</text>
+      <text x="752" y="258" text-anchor="middle" font-size="15" fill="#554e65">InMemoryTaskRepository</text>
+      <text x="752" y="283" text-anchor="middle" font-size="13" fill="#554e65">adaptador de persistência</text>
+      <path d="M450 130V184" stroke="#426477" stroke-width="3" marker-end="url(#arr)"/>
+      <text x="465" y="163" font-size="12" fill="#526174">chama caso de uso</text>
+      <path d="M300 254H261" stroke="#426477" stroke-width="3" marker-end="url(#arr)"/>
+      <text x="280" y="242" text-anchor="middle" font-size="12" fill="#526174">usa domínio</text>
+      <path d="M600 254H639" stroke="#426477" stroke-width="3" marker-end="url(#arr)"/>
+      <text x="619" y="239" text-anchor="middle" font-size="12" fill="#526174">implementa porta</text>
+      <path d="M380 130C365 153 350 164 337 185" fill="none" stroke="#91a8b5" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+      <path d="M520 130C570 147 640 150 694 185" fill="none" stroke="#91a8b5" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+      <text x="450" y="374" text-anchor="middle" font-size="13" fill="#526174">Setas contínuas: colaboração em execução · setas pontilhadas: referências/composição da API</text>
+      <rect x="153" y="404" width="594" height="42" rx="10" fill="#12304a"/>
+      <text x="450" y="431" text-anchor="middle" font-size="15" fill="#fff">O caso de uso conhece a porta; não precisa conhecer o repositório concreto.</text>
+    </svg>
+    <figcaption>Diagrama autoral, simplificado para destacar responsabilidades e ligações relevantes no projeto.</figcaption>
+  </figure>
+  <div class="grid">
+    <section class="card"><h3>Domain</h3><p>Contém <code>TaskItem</code> e comportamento do domínio, como a transição de tarefa para concluída.</p></section>
+    <section class="card"><h3>Application</h3><p>Contém os casos de uso e a porta <code>ITaskRepository</code>, que descreve o acesso a tarefas exigido pela aplicação.</p></section>
+    <section class="card"><h3>Infrastructure</h3><p>Contém <code>InMemoryTaskRepository</code>, adaptador que implementa a porta usando uma coleção em memória.</p></section>
+    <section class="card"><h3>Api</h3><p>Recebe HTTP, chama os casos de uso e configura a composição entre abstrações e implementações concretas.</p></section>
+  </div>
+  <div class="footer"><span>HexagonalTasks · Arquitetura e decisões</span><span>Morato Labs</span></div>
+</article>
+
+<article class="page">
+  <div class="section-head"><div class="kicker">03 · Caminho de execução</div><h2>Uma operação, da requisição à persistência</h2></div>
+  <p>O fluxo de criação evidencia como os componentes colaboram sem concentrar todas as responsabilidades no controller.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 900 270" role="img" aria-label="Sequência de criação de tarefa entre cliente, controller, caso de uso, porta e adaptador">
+      <defs><marker id="seqarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#2673a8"/></marker></defs>
+      <g font-family="Segoe UI,Arial" text-anchor="middle">
+        <g fill="#eaf2f7" stroke="#86a6ba"><rect x="18" y="20" width="135" height="48" rx="10"/><rect x="195" y="20" width="135" height="48" rx="10"/><rect x="372" y="20" width="135" height="48" rx="10"/><rect x="549" y="20" width="135" height="48" rx="10"/><rect x="726" y="20" width="155" height="48" rx="10"/></g>
+        <g fill="#12304a" font-size="14" font-weight="700"><text x="85" y="49">Cliente HTTP</text><text x="262" y="49">TaskController</text><text x="439" y="49">CreateTask</text><text x="616" y="49">ITaskRepository</text><text x="803" y="49">InMemoryRepository</text></g>
+        <g stroke="#aab8c4" stroke-dasharray="5 5"><path d="M85 70V243M262 70V243M439 70V243M616 70V243M803 70V243"/></g>
+        <g stroke="#2673a8" stroke-width="2.5" marker-end="url(#seqarr)" fill="none">
+          <path d="M86 96H255"/><path d="M263 137H432"/><path d="M440 178H609"/><path d="M617 219H796"/>
+          <path d="M803 232H623"/><path d="M616 191H446"/><path d="M439 150H269"/>
+        </g>
+        <g fill="#34485d" font-size="12"><text x="170" y="89">POST /api/Task</text><text x="347" y="130">ExecuteAsync(title)</text><text x="525" y="171">SaveAsync(task)</text><text x="710" y="212">adiciona à coleção</text><text x="710" y="249">retorno da operação</text><text x="530" y="218">conclusão</text><text x="350" y="178">retorna TaskItem</text></g>
+      </g>
+    </svg>
+    <figcaption>O fluxo é conceitual: os nomes de método representam a colaboração entre os componentes; detalhes de serialização e middleware foram omitidos.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>O Kestrel recebe a chamada HTTP e o ASP.NET Core seleciona a rota do <code>TaskController</code>.</li>
+    <li>O controller recebe os dados da requisição e chama <code>CreateTask</code>, sem implementar a persistência.</li>
+    <li>O caso de uso cria <code>TaskItem</code> e solicita a gravação através da abstração <code>ITaskRepository</code>.</li>
+    <li>O objeto concreto entregue à porta é <code>InMemoryTaskRepository</code>; o método chamado em execução é a implementação desse adaptador.</li>
+    <li>O resultado retorna ao controller, que converte o resultado da operação em resposta HTTP.</li>
+  </ol>
+  <h3>Onde a porta é ligada ao adaptador</h3>
+  <p>A associação está explícita no <code>Program.cs</code> da API:</p>
+  <pre>builder.Services.AddSingleton&lt;ITaskRepository, InMemoryTaskRepository&gt;();</pre>
+  <p>Essa configuração registra no contêiner de injeção de dependência do ASP.NET Core a regra: quando uma classe pedir <code>ITaskRepository</code>, fornecer <code>InMemoryTaskRepository</code>. O repositório singleton mantém uma instância compartilhada durante a execução do processo — essencial para que as requisições consultem a mesma coleção em memória.</p>
+  <div class="footer"><span>HexagonalTasks · Arquitetura e decisões</span><span>Morato Labs</span></div>
+</article>
+
+<article class="page">
+  <div class="section-head"><div class="kicker">04 · Evidências no código</div><h2>O que observar</h2></div>
+  <h3>Casos de uso e porta</h3>
+  <p><code>CreateTask</code>, <code>ListTasks</code>, <code>CompleteTask</code> e <code>DeleteTask</code> expressam ações disponíveis na aplicação. Eles dependem de contratos da camada Application, não diretamente de controladores HTTP nem da lista concreta do repositório em memória. A interface <code>ITaskRepository</code> declara as operações que a aplicação necessita — salvar, listar, buscar por identificador e remover — sem prescrever como os dados serão armazenados.</p>
+  <h3>Domínio com comportamento</h3>
+  <p><code>TaskItem</code> não é apenas uma estrutura de dados: possui identidade, estado e comportamento. O caso de uso de conclusão busca a instância e chama <code>Complete()</code>, mantendo a transição de estado junto à entidade do domínio.</p>
+  <h3>Testes da aplicação</h3>
+  <p>Os testes unitários dos casos de uso usam implementações fake de <code>ITaskRepository</code>. Isso permite verificar resultados e interações sem subir a API ou depender da implementação real de infraestrutura. Os testes confirmam o comportamento dentro do contrato; não substituem testes de integração do adaptador ou da API.</p>
+  <div class="callout"><strong>Leitura arquitetural:</strong> não basta localizar quatro pastas. A evidência principal está na direção das dependências, nos contratos e na possibilidade de exercitar os casos de uso sem iniciar HTTP ou banco de dados.</div>
+  <h3>Composição e ciclos de vida</h3>
+  <p>O <code>Program.cs</code> registra o adaptador de persistência como <code>Singleton</code> e os casos de uso como <code>Scoped</code>. A primeira escolha mantém a mesma lista durante a vida do processo; as demais criam casos de uso no escopo de cada requisição. Para uma aplicação real, o ciclo de vida e a segurança de acesso concorrente precisam ser avaliados junto com a tecnologia de persistência e os requisitos.</p>
+  <div class="footer"><span>HexagonalTasks · Arquitetura e decisões</span><span>Morato Labs</span></div>
+</article>
+
+<article class="page">
+  <div class="section-head"><div class="kicker">05 · Evolução</div><h2>Como a separação ajuda a evoluir</h2></div>
+  <p>Como os casos de uso dependem de <code>ITaskRepository</code>, e não de <code>InMemoryTaskRepository</code>, é possível criar outro adaptador que implemente o mesmo contrato — por exemplo, uma implementação com PostgreSQL — e alterar a composição no <code>Program.cs</code>. Se o novo adaptador preservar o contrato e a semântica esperada, os casos de uso podem permanecer inalterados.</p>
+  <p>Uma nova forma de entrada também pode chamar os mesmos casos de uso. Um cliente web, uma tarefa agendada ou outro protocolo não precisa duplicar as regras centrais: cada entrada atua como adaptador e traduz sua forma de comunicação para as ações da aplicação.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 900 245" role="img" aria-label="Substituição do adaptador de persistência sem alteração do caso de uso">
+      <defs><marker id="evoarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#426477"/></marker></defs>
+      <g font-family="Segoe UI,Arial" text-anchor="middle">
+        <rect x="35" y="79" width="190" height="75" rx="13" fill="#eaf2f7" stroke="#86a6ba" stroke-width="2"/><text x="130" y="111" font-size="18" font-weight="700" fill="#12304a">CreateTask</text><text x="130" y="135" font-size="13" fill="#526174">caso de uso</text>
+        <rect x="350" y="79" width="210" height="75" rx="13" fill="#e7f5f3" stroke="#57a79f" stroke-width="2"/><text x="455" y="111" font-size="18" font-weight="700" fill="#145a58">ITaskRepository</text><text x="455" y="135" font-size="13" fill="#526174">contrato / porta</text>
+        <rect x="675" y="25" width="190" height="65" rx="13" fill="#f0eaff" stroke="#9b84c7" stroke-width="2"/><text x="770" y="53" font-size="16" font-weight="700" fill="#4d3d72">InMemoryRepository</text><text x="770" y="73" font-size="12" fill="#554e65">adaptador atual</text>
+        <rect x="675" y="145" width="190" height="65" rx="13" fill="#fff4df" stroke="#d9a347" stroke-width="2"/><text x="770" y="173" font-size="16" font-weight="700" fill="#79500f">PostgreSQL adapter</text><text x="770" y="193" font-size="12" fill="#665639">possível evolução</text>
+        <path d="M225 116H343" stroke="#426477" stroke-width="3" marker-end="url(#evoarr)"/><text x="284" y="105" font-size="12" fill="#526174">usa a porta</text>
+        <path d="M560 112C613 112 623 58 668 58" fill="none" stroke="#426477" stroke-width="3" marker-end="url(#evoarr)"/>
+        <path d="M560 122C613 122 623 178 668 178" fill="none" stroke="#426477" stroke-width="3" marker-end="url(#evoarr)"/>
+        <text x="455" y="235" font-size="13" fill="#526174">A escolha do adaptador é feita na composição da aplicação.</text>
+      </g>
+    </svg>
+    <figcaption>A implementação PostgreSQL é uma possibilidade de evolução; não faz parte da versão atual.</figcaption>
+  </figure>
+  <div class="callout"><strong>Benefício e limite:</strong> a substituição de detalhes externos tende a afetar menos o núcleo, mas não elimina mudanças quando os requisitos ou as regras do domínio mudam. Contratos também podem precisar evoluir.</div>
+  <h3>Evolução para um sistema prático</h3>
+  <p>Este projeto evidencia os princípios centrais da arquitetura hexagonal em escopo controlado. Em um sistema prático, boas práticas adicionais serão apresentadas e aplicadas conforme as necessidades reais do domínio — como persistência durável, validação, tratamento de erros, segurança, observabilidade e configuração. Essas práticas serão incorporadas contextualizadas, sem tratar decisões dependentes do cenário como regras universais.</p>
+  <div class="footer"><span>HexagonalTasks · Arquitetura e decisões</span><span>Morato Labs</span></div>
+</article>
+
+<article class="page">
+  <div class="section-head"><div class="kicker">06 · Escopo honesto</div><h2>Limites, concessões e próximas etapas</h2></div>
+  <p>A persistência é mantida em memória por um repositório singleton. Os dados não sobrevivem ao reinício da API, não há persistência durável e a implementação não oferece os mecanismos de concorrência e consistência de um banco de produção. O domínio é intencionalmente pequeno: o projeto aplica ideias de DDD, mas não implementa um modelo estratégico completo nem todos os padrões táticos.</p>
+  <p>A API não inclui ainda autenticação JWT, validação abrangente, observabilidade nem configuração de banco de dados. São evoluções possíveis, junto da substituição do adaptador em memória por uma persistência durável e de práticas adicionais contextualizadas a um sistema prático.</p>
+  <div class="grid">
+    <section class="card"><h3>Implementado nesta versão</h3><p>API ASP.NET Core; criação, listagem, conclusão e remoção de tarefas; domínio com regra de conclusão; porta de repositório; adaptador em memória; testes unitários dos casos de uso.</p></section>
+    <section class="card"><h3>Fora do escopo atual</h3><p>Banco de dados, Docker, JWT, autorização, observabilidade e requisitos operacionais de produção. Não devem ser interpretados como funcionalidades já entregues.</p></section>
+  </div>
+  <h3>Resumo da demonstração</h3>
+  <p>HexagonalTasks torna visível uma decisão arquitetural concreta: regras e ações da aplicação comunicam-se com dependências externas por contratos, enquanto a API compõe esses contratos com adaptadores. O resultado é um exemplo verificável de separação entre núcleo e detalhes externos, acompanhado de testes que exercitam os casos de uso sem depender da API ou do armazenamento em memória.</p>
+  <div class="footer"><span>HexagonalTasks · Arquitetura e decisões</span><span>Morato Labs · Documento de portfólio</span></div>
+</article>
+</main>
+</body>
+</html>

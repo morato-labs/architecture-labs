@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: hexagonal-tasks-postgres
+    environment:
+      POSTGRES_DB: hexagonal_tasks
+      POSTGRES_USER: hexagonal_tasks
+      POSTGRES_PASSWORD: dev_only_change_me
+    ports:
+      - "5433:5432"
+    volumes:
+      - hexagonal_tasks_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hexagonal_tasks -d hexagonal_tasks"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  hexagonal_tasks_data:
