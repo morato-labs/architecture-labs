@@ -11,9 +11,21 @@ namespace MoratoLabs.HexagonalTasks.Infrastructure
     {
         private readonly List<TaskItem> _tasks = new();
 
-        public Task SaveAsync(TaskItem task,CancellationToken cancellationToken = default)
+        //public Task SaveAsync(TaskItem task,CancellationToken cancellationToken = default)
+        //{
+        //    _tasks.Add(task);
+        //    return Task.CompletedTask;
+        //}
+
+        public Task AddAsync(TaskItem task, CancellationToken cancellationToken = default)
         {
             _tasks.Add(task);
+            return Task.CompletedTask;
+        }
+
+        public Task SaveChangesAsync(
+            CancellationToken cancellationToken = default)
+        {
             return Task.CompletedTask;
         }
 

@@ -29,12 +29,26 @@ namespace MoratoLabs.HexagonalTasks.Application.Tests
         private class FakeTaskRepository : ITaskRepository
         {
             public TaskItem? SavedTask { get; private set; }
-          
+
 
             // Código auxiliar dos testes
-            public Task SaveAsync(TaskItem task, CancellationToken cancellationToken = default)
+            //public Task SaveAsync(TaskItem task, CancellationToken cancellationToken = default)
+            //{
+            //    SavedTask = task;
+            //    return Task.CompletedTask;
+            //}
+
+            public Task AddAsync(TaskItem task, CancellationToken cancellationToken = default)
             {
+                // Mantenha aqui o comportamento que o fake já tinha para SaveAsync.
                 SavedTask = task;
+                return Task.CompletedTask;
+
+            }
+
+            public Task SaveChangesAsync(
+                CancellationToken cancellationToken = default)
+            {
                 return Task.CompletedTask;
             }
 

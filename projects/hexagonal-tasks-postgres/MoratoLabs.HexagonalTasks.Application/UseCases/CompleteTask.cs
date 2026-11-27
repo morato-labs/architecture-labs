@@ -26,7 +26,8 @@ namespace MoratoLabs.HexagonalTasks.Application.UseCases
             }
 
             task.Complete();
-            await _taskRepository.SaveAsync(task, cancellationToken);
+            //await _taskRepository.SaveAsync(task, cancellationToken);
+            await _taskRepository.SaveChangesAsync(cancellationToken);
             return task;
         }
 

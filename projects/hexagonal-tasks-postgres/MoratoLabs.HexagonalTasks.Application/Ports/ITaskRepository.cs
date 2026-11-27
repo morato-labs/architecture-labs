@@ -14,7 +14,11 @@ namespace MoratoLabs.HexagonalTasks.Application.Ports
     //fora daqui.
     public interface ITaskRepository
     {
-        Task SaveAsync(TaskItem task, CancellationToken cancellationToken = default);
+        //Task SaveAsync(TaskItem task, CancellationToken cancellationToken = default);
+
+        Task AddAsync(TaskItem task, CancellationToken cancellationToken = default);
+
+        Task SaveChangesAsync(CancellationToken cancellationToken = default);
 
         Task<IReadOnlyList<TaskItem>> GetAllAsync(CancellationToken cancellationToken = default);
 

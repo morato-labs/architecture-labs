@@ -42,11 +42,24 @@ namespace MoratoLabs.HexagonalTasks.Application.Tests
                 }
             }
 
-            public Task SaveAsync(
-                TaskItem task,
+            //public Task SaveAsync(
+            //    TaskItem task,
+            //    CancellationToken cancellationToken = default)
+            //{
+            //    _tasks.Add(task);
+            //    return Task.CompletedTask;
+            //}
+
+            public Task AddAsync(TaskItem task, CancellationToken cancellationToken = default)
+            {
+                // Mantenha aqui o comportamento que o fake já tinha para SaveAsync.
+                _tasks.Add(task);
+                return Task.CompletedTask;
+            }
+
+            public Task SaveChangesAsync(
                 CancellationToken cancellationToken = default)
             {
-                _tasks.Add(task);
                 return Task.CompletedTask;
             }
 

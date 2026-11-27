@@ -2,10 +2,12 @@
 using MoratoLabs.HexagonalTasks.Api.Models.Requests;
 using MoratoLabs.HexagonalTasks.Application.UseCases;
 using MoratoLabs.HexagonalTasks.Domain.Entities;
+using Microsoft.AspNetCore.Authorization;
 
 
 namespace MoratoLabs.HexagonalTasks.Api.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class TaskController: ControllerBase
@@ -55,6 +57,7 @@ namespace MoratoLabs.HexagonalTasks.Api.Controllers
         }
 
         [HttpDelete("{id:guid}")]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
         {
             var deleted = await _deleteTask.ExecuteAsync(id, cancellationToken);

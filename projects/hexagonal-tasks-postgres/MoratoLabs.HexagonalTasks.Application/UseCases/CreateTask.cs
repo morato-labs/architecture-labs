@@ -21,7 +21,9 @@ namespace MoratoLabs.HexagonalTasks.Application.UseCases
         public async Task<TaskItem> ExecuteAsync(string title, CancellationToken cancellationToken = default) {
 
             var task = new TaskItem(title);
-            await _taskRepository.SaveAsync(task, cancellationToken);
+            //await _taskRepository.SaveAsync(task, cancellationToken);
+            await _taskRepository.AddAsync(task, cancellationToken);
+            await _taskRepository.SaveChangesAsync(cancellationToken);
             return task;
 
             throw new NotImplementedException();
