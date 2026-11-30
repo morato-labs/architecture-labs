@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Orientação arquitetural do HexagonalTasks com adaptador PostgreSQL e autenticação Keycloak.">
+<title>HexagonalTasks — Arquitetura com PostgreSQL</title>
+<style>
+  :root { --ink:#172333; --muted:#526174; --line:#d9e1e9; --paper:#fff; --canvas:#edf1f5; --navy:#12304a; --blue:#2673a8; --teal:#13857e; --gold:#d28b27; --pale:#f4f8fb; --purple:#65529a; --red:#ad544a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--canvas); color:var(--ink); font:15px/1.58 "Segoe UI",Arial,sans-serif; }
+  main { width:min(210mm,100%); margin:24px auto; background:var(--paper); box-shadow:0 10px 34px #14273a18; }
+  article { padding:18mm 18mm 16mm; }
+  .cover { min-height:257mm; display:flex; flex-direction:column; justify-content:space-between; color:white; background:linear-gradient(145deg,#10283e,#174662 70%,#197d7b); }
+  .eyebrow { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#a9d8d9; font-weight:700; }
+  h1 { margin:.65em 0 .25em; font-size:43px; line-height:1.08; letter-spacing:-.035em; }
+  .cover .subtitle { max-width:570px; color:#deebf2; font-size:20px; line-height:1.45; }
+  .cover-mark { width:100%; max-width:610px; margin:18px 0; }
+  .cover-meta { border-top:1px solid #ffffff55; padding-top:14px; color:#d4e3ec; font-size:13px; }
+  h2 { color:var(--navy); margin:0 0 14px; font-size:27px; line-height:1.2; letter-spacing:-.02em; }
+  h3 { color:var(--navy); font-size:17px; margin:23px 0 7px; }
+  p { margin:0 0 12px; }
+  .lead { font-size:17px; line-height:1.65; color:#293b4e; }
+  .kicker { color:var(--teal); font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .page { page-break-before:always; break-before:page; }
+  .section-head { border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:22px; }
+  .callout { border-left:4px solid var(--teal); background:#eff8f7; padding:13px 16px; margin:18px 0; color:#24464a; }
+  .callout strong { color:#146a66; }
+  .warning { border-left-color:var(--gold); background:#fff8ea; color:#5c4828; }
+  .warning strong { color:#80520c; }
+  .diagram { border:1px solid var(--line); border-radius:12px; padding:12px; background:#fbfdff; margin:17px 0 8px; }
+  .diagram svg { display:block; width:100%; height:auto; }
+  figcaption { color:var(--muted); font-size:12px; margin-top:8px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0; }
+  .card { background:var(--pale); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .card h3 { margin:0 0 5px; font-size:15px; }
+  .card p { font-size:13px; margin:0; color:#425267; }
+  code { font-family:Consolas,"SFMono-Regular",monospace; font-size:.9em; color:#173e5a; overflow-wrap:anywhere; }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#10283e; color:#ecf5f9; padding:13px 15px; border-radius:8px; font:12px/1.5 Consolas,monospace; }
+  .steps { counter-reset:step; list-style:none; padding:0; margin:14px 0; }
+  .steps li { position:relative; padding:0 0 13px 42px; }
+  .steps li::before { counter-increment:step; content:counter(step); position:absolute; left:0; top:0; width:27px; height:27px; border-radius:50%; background:#dceef3; color:#155776; display:grid; place-items:center; font-size:12px; font-weight:700; }
+  .note { color:var(--muted); font-size:12px; }
+  .footer { border-top:1px solid var(--line); margin-top:26px; padding-top:10px; color:#718094; font-size:11px; display:flex; justify-content:space-between; }
+  @page { size:A4; margin:0; }
+  @media print { body { background:white; } main { width:auto; margin:0; box-shadow:none; } article { min-height:297mm; } .cover { min-height:297mm; } .page { page-break-before:always; break-before:page; } .diagram,.card,pre { break-inside:avoid; } }
+  @media screen and (max-width:700px) { main { margin:0; } article { padding:32px 24px; } .cover { min-height:90vh; } h1 { font-size:36px; } .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+<article class="cover">
+  <div>
+    <div class="eyebrow">Morato Labs · Architecture Labs</div>
+    <h1>HexagonalTasks</h1>
+    <p class="subtitle">Como a arquitetura hexagonal aparece nesta versão concreta: API ASP.NET Core, casos de uso, adaptador PostgreSQL e autorização com Keycloak.</p>
+    <svg class="cover-mark" viewBox="0 0 700 250" role="img" aria-label="O núcleo Application e Domain é conectado a adaptadores HTTP e PostgreSQL por portas">
+      <defs><linearGradient id="cg" x1="0" x2="1"><stop stop-color="#69d5cb"/><stop offset="1" stop-color="#7cb8ed"/></linearGradient><marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a9d8d9"/></marker></defs>
+      <g fill="none" stroke="url(#cg)" stroke-width="2"><path d="M350 36 440 88 440 158 350 210 260 158 260 88Z"/><path d="M350 54 423 96 423 150 350 192 277 150 277 96Z" opacity=".5"/><path d="M260 88 116 48M260 158 116 202M440 88 584 48M440 158 584 202" stroke-dasharray="5 6"/></g>
+      <g fill="#e3f5f4" font-family="Segoe UI,Arial" text-anchor="middle"><text x="350" y="111" font-size="17" font-weight="700">NÚCLEO</text><text x="350" y="137" font-size="14">Application + Domain</text><text x="93" y="45" font-size="14">HTTP / API</text><text x="96" y="211" font-size="14">Testes</text><text x="609" y="45" font-size="14">PostgreSQL</text><text x="610" y="211" font-size="14">Keycloak / JWT</text></g>
+      <text x="350" y="242" fill="#b7d9e5" font-size="12" text-anchor="middle" font-family="Segoe UI,Arial">Os detalhes externos são conectados na composição da API; regras centrais ficam no núcleo.</text>
+    </svg>
+  </div>
+  <div class="cover-meta">Documento de orientação arquitetural · C# · ASP.NET Core .NET 8 · EF Core 8 · PostgreSQL 17 · Keycloak 26<br>Escopo: leitura da implementação versionada no projeto hexagonal-tasks-postgres</div>
+</article>
+
+<article class="page">
+  <div class="section-head"><div class="kicker">01 · Intenção e dilema</div><h2>O que este exemplo demonstra</h2></div>
+  <p class="lead">HexagonalTasks é uma API pequena para tornar visível uma decisão arquitetural: como manter as ações e regras de tarefas separadas dos detalhes de transporte, armazenamento e autenticação. Nesta evolução, o armazenamento não é mais apenas uma coleção em memória: o adaptador concreto usa Entity Framework Core para persistir em PostgreSQL, enquanto o núcleo continua falando com a porta <code>ITaskRepository</code>.</p>
+  <div class="callout"><strong>Dilema demonstrado:</strong> quando a persistência muda de memória para PostgreSQL, os casos de uso precisam ser reescritos? A intenção desta estrutura é isolar essa mudança no adaptador e na composição da aplicação, preservando o contrato que o núcleo utiliza.</div>
+  <div class="grid">
+    <section class="card"><h3>Competências evidenciadas</h3><p>Modelagem simples de domínio; casos de uso explícitos; dependência de abstrações; adaptador de persistência com EF Core; composição por injeção de dependência; autenticação JWT e autorização por papel; testes unitários dos casos de uso.</p></section>
+    <section class="card"><h3>Escopo funcional</h3><p>Criar, listar, concluir e excluir tarefas. Todos os endpoints exigem autenticação. A exclusão exige o papel <code>Administrador</code>; o papel <code>Usuario</code> pode criar, listar e concluir.</p></section>
+    <section class="card"><h3>DDD em escala didática</h3><p><code>TaskItem</code> é uma entidade com identidade e comportamento. O exemplo aplica modelagem tática simples; não pretende implementar DDD estratégico completo nem todos os padrões táticos.</p></section>
+    <section class="card"><h3>O que significa “hexagonal” aqui</h3><p>O formato do diagrama não é o ponto principal. O que importa é o núcleo depender de contratos próprios e os adaptadores traduzirem esses contratos para tecnologias externas.</p></section>
+  </div>
+  <h3>Limite da afirmação</h3>
+  <p>A substituição de um adaptador tende a conter mudanças, mas não garante que nenhuma mudança no núcleo será necessária. Se requisitos, semântica ou responsabilidades da aplicação mudarem, contratos e casos de uso também podem evoluir.</p>
+  <div class="footer"><span>HexagonalTasks · Orientação arquitetural · PostgreSQL</span><span>Morato Labs</span></div>
+</article>
+
+<article class="page">
+  <div class="section-head"><div class="kicker">02 · Estrutura e dependências</div><h2>Onde estão as portas e os adaptadores</h2></div>
+  <p>A solução é dividida em quatro projetos. As setas abaixo representam referências entre projetos no código, não a sequência temporal de uma requisição. A API é a camada de entrada e também o ponto de composição; Infrastructure implementa a porta declarada em Application.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 900 460" role="img" aria-label="Setas de dependência: API aponta para Application e Infrastructure; Infrastructure aponta para Application e Domain; Application aponta para Domain">
+      <defs><marker id="da" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#426477"/></marker></defs>
+      <g font-family="Segoe UI,Arial">
+        <rect x="300" y="25" width="300" height="85" rx="14" fill="#eaf2f7" stroke="#86a6ba" stroke-width="2"/><text x="450" y="59" text-anchor="middle" font-size="22" font-weight="700" fill="#12304a">Api</text><text x="450" y="86" text-anchor="middle" font-size="14" fill="#425267">Controller · Program.cs · HTTP, JWT e DI</text>
+        <rect x="300" y="165" width="300" height="115" rx="14" fill="#e7f5f3" stroke="#57a79f" stroke-width="2"/><text x="450" y="197" text-anchor="middle" font-size="22" font-weight="700" fill="#145a58">Application</text><text x="450" y="221" text-anchor="middle" font-size="13" fill="#355c60">Casos de uso</text><rect x="355" y="237" width="190" height="27" rx="7" fill="#fff" stroke="#95c8c3"/><text x="450" y="255" text-anchor="middle" font-size="12" fill="#145a58">Porta: ITaskRepository</text>
+        <rect x="55" y="330" width="250" height="90" rx="14" fill="#fff4df" stroke="#d9a347" stroke-width="2"/><text x="180" y="366" text-anchor="middle" font-size="22" font-weight="700" fill="#79500f">Domain</text><text x="180" y="393" text-anchor="middle" font-size="14" fill="#665639">TaskItem · regra Complete()</text>
+        <rect x="595" y="330" width="250" height="90" rx="14" fill="#f0eaff" stroke="#9b84c7" stroke-width="2"/><text x="720" y="366" text-anchor="middle" font-size="22" font-weight="700" fill="#4d3d72">Infrastructure</text><text x="720" y="393" text-anchor="middle" font-size="14" fill="#554e65">PostgresTaskRepository · EF Core</text>
+        <g fill="none" stroke="#426477" stroke-width="2.5" marker-end="url(#da)"><path d="M410 110V157"/><path d="M520 110C570 155 665 225 705 322"/><path d="M370 280C330 300 255 315 215 323"/><path d="M645 330C615 306 590 280 565 263"/><path d="M595 395C520 445 380 445 305 395"/></g>
+        <g fill="#526174" font-size="11"><text x="420" y="143">Api → Application</text><text x="610" y="212">Api → Infrastructure</text><text x="260" y="301">Application → Domain</text><text x="584" y="300">Infrastructure → Application</text><text x="410" y="440">Infrastructure → Domain</text></g>
+      </g>
+    </svg>
+    <figcaption>As setas apontam do projeto dependente para o projeto referenciado. Infrastructure referencia Application e implementa a porta nela declarada; em execução, a chamada pela interface pode ser despachada para esse adaptador concreto.</figcaption>
+  </figure>
+  <div class="grid">
+    <section class="card"><h3>Domain</h3><p><code>TaskItem</code> guarda Id, título, estado e data de criação. Seu método <code>Complete()</code> muda o estado da tarefa.</p></section>
+    <section class="card"><h3>Application</h3><p><code>CreateTask</code>, <code>ListTasks</code>, <code>CompleteTask</code> e <code>DeleteTask</code> coordenam ações. <code>ITaskRepository</code> declara as operações de persistência esperadas.</p></section>
+    <section class="card"><h3>Infrastructure</h3><p><code>PostgresTaskRepository</code> implementa a porta e usa <code>TasksDbContext</code>. <code>TaskItemConfiguration</code> configura o mapeamento para a tabela <code>tasks</code>.</p></section>
+    <section class="card"><h3>Api</h3><p><code>TaskController</code> adapta HTTP aos casos de uso. <code>Program.cs</code> registra EF Core, PostgreSQL, repositório, casos de uso, autenticação e autorização.</p></section>
+  </div>
+  <div class="footer"><span>HexagonalTasks · Orientação arquitetural · PostgreSQL</span><span>Morato Labs</span></div>
+</article>
+
+<article class="page">
+  <div class="section-head"><div class="kicker">03 · Caminho de execução</div><h2>Da chamada HTTP até a linha no banco</h2></div>
+  <p>O fluxo de criação permite acompanhar uma requisição concreta. A autenticação ocorre antes de o controller executar; depois, a aplicação cria a entidade e o adaptador persiste as alterações.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 950 360" role="img" aria-label="Sequência de POST: Swagger, middleware JWT, TaskController, CreateTask, ITaskRepository, PostgresTaskRepository, TasksDbContext e PostgreSQL">
+      <defs><marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#2673a8"/></marker><marker id="sr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#718094"/></marker></defs>
+      <g font-family="Segoe UI,Arial" text-anchor="middle">
+        <g fill="#eaf2f7" stroke="#86a6ba"><rect x="15" y="18" width="105" height="53" rx="9"/><rect x="135" y="18" width="105" height="53" rx="9"/><rect x="255" y="18" width="105" height="53" rx="9"/><rect x="375" y="18" width="105" height="53" rx="9"/><rect x="495" y="18" width="105" height="53" rx="9"/><rect x="615" y="18" width="105" height="53" rx="9"/><rect x="735" y="18" width="105" height="53" rx="9"/><rect x="855" y="18" width="80" height="53" rx="9"/></g>
+        <g fill="#12304a" font-size="12" font-weight="700"><text x="67" y="41">Swagger</text><text x="67" y="57">cliente HTTP</text><text x="187" y="41">JWT</text><text x="187" y="57">middleware</text><text x="307" y="41">Task</text><text x="307" y="57">Controller</text><text x="427" y="41">Create</text><text x="427" y="57">Task</text><text x="547" y="41">ITask</text><text x="547" y="57">Repository</text><text x="667" y="41">Postgres</text><text x="667" y="57">Repository</text><text x="787" y="41">TasksDb</text><text x="787" y="57">Context</text><text x="895" y="41">Postgre</text><text x="895" y="57">SQL</text></g>
+        <g stroke="#b8c4ce" stroke-dasharray="4 5"><path d="M67 75V325M187 75V325M307 75V325M427 75V325M547 75V325M667 75V325M787 75V325M895 75V325"/></g>
+        <g fill="none" stroke="#2673a8" stroke-width="2.3" marker-end="url(#sa)"><path d="M68 105H300"/><path d="M308 145H420"/><path d="M428 185H540"/><path d="M548 225H660"/><path d="M668 265H780"/><path d="M788 305H888"/></g>
+        <g fill="#34485d" font-size="11"><text x="185" y="98">POST + Bearer token</text><text x="365" y="138">ExecuteAsync(title)</text><text x="485" y="178">AddAsync(task)</text><text x="605" y="218">implementa chamada</text><text x="725" y="258">Add / SaveChanges</text><text x="840" y="298">INSERT em tasks</text></g>
+        <g fill="none" stroke="#718094" stroke-width="1.8" marker-end="url(#sr)"><path d="M895 330H70"/></g><text x="480" y="350" fill="#526174" font-size="12">resultado retorna: TaskItem → resposta 201 Created</text>
+      </g>
+    </svg>
+    <figcaption>Visão simplificada do caminho de criação. Middleware, roteamento, serialização JSON e detalhes do protocolo do banco foram condensados.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>O Swagger envia <code>POST /api/Task</code> com um token Bearer. O middleware valida o token antes de permitir a execução do controller.</li>
+    <li>O ASP.NET Core converte o corpo JSON em <code>CreateTaskRequest</code>. O controller passa o título para <code>CreateTask.ExecuteAsync</code>.</li>
+    <li>O caso de uso cria um <code>TaskItem</code> e chama <code>AddAsync</code> e <code>SaveChangesAsync</code> pela porta <code>ITaskRepository</code>.</li>
+    <li>Em execução, a instância registrada para essa porta é <code>PostgresTaskRepository</code>. Ela usa <code>TasksDbContext</code>; o EF Core rastreia a entidade e envia a operação ao PostgreSQL ao salvar as alterações.</li>
+    <li>O caso de uso devolve a entidade, e o controller a converte em resposta HTTP com status <code>201</code>.</li>
+  </ol>
+  <div class="callout"><strong>Onde a implementação é escolhida?</strong> Em <code>Program.cs</code>, <code>AddScoped&lt;ITaskRepository, PostgresTaskRepository&gt;()</code> informa ao contêiner que pedidos por <code>ITaskRepository</code> devem receber o adaptador PostgreSQL. O caso de uso não instancia esse adaptador diretamente.</div>
+  <div class="footer"><span>HexagonalTasks · Orientação arquitetural · PostgreSQL</span><span>Morato Labs</span></div>
+</article>
+
+<article class="page">
+  <div class="section-head"><div class="kicker">04 · EF Core e armazenamento</div><h2>O que o DbContext faz — e o que não faz</h2></div>
+  <p><code>TasksDbContext</code> é o ponto de trabalho do EF Core com o modelo persistido. O contexto expõe <code>DbSet&lt;TaskItem&gt;</code> e, em <code>OnModelCreating</code>, aplica <code>TaskItemConfiguration</code>. Essa configuração associa a entidade à tabela <code>tasks</code>, define a chave primária e declara campos obrigatórios; o título tem limite de 200 caracteres no mapeamento.</p>
+  <p>O EF Core usa o modelo configurado para interpretar consultas e mudanças em objetos .NET. Ao chamar <code>SaveChangesAsync</code>, transforma as mudanças rastreadas em comandos para o provedor Npgsql, que os envia ao PostgreSQL. A migração <code>InitialCreate</code> registra a criação do esquema; ela não é uma conversão executada em cada requisição.</p>
+  <div class="grid">
+    <section class="card"><h3>Criar</h3><p><code>CreateTask</code> cria a entidade, chama <code>AddAsync</code> e depois <code>SaveChangesAsync</code>. A tarefa é gravada antes de o caso de uso retornar.</p></section>
+    <section class="card"><h3>Listar</h3><p><code>GetAllAsync</code> consulta a tabela usando <code>AsNoTracking()</code>, adequado à leitura em que as entidades retornadas não serão atualizadas pelo mesmo contexto.</p></section>
+    <section class="card"><h3>Concluir</h3><p><code>CompleteTask</code> busca a tarefa, executa <code>TaskItem.Complete()</code> e salva. Como a entidade foi carregada pelo contexto, o EF Core detecta a mudança.</p></section>
+    <section class="card"><h3>Excluir</h3><p>O adaptador procura a tarefa, retorna <code>false</code> se não existir; caso exista, marca para remoção e salva as alterações.</p></section>
+  </div>
+  <h3>Docker nesta arquitetura</h3>
+  <p>O Compose inicia PostgreSQL e Keycloak em contêineres de desenvolvimento. A API permanece executada localmente pelo Visual Studio/Kestrel. O volume nomeado do PostgreSQL conserva os dados para além do ciclo de vida do contêiner; contêiner e volume são recursos diferentes. O uso de Docker aqui facilita obter dependências locais reproduzíveis e não significa que a API inteira esteja containerizada.</p>
+  <div class="warning callout"><strong>Concessão atual:</strong> a configuração do EF limita o título a 200 caracteres, enquanto a entidade de domínio valida que ele não seja vazio, mas não aplica esse limite. A API também não mostra, nesta versão, um tratamento geral de erros de banco ou validação de entrada abrangente. São pontos adequados para evolução, não comportamentos a presumir.</div>
+  <div class="footer"><span>HexagonalTasks · Orientação arquitetural · PostgreSQL</span><span>Morato Labs</span></div>
+</article>
+
+<article class="page">
+  <div class="section-head"><div class="kicker">05 · Autenticação e autorização</div><h2>Do token Keycloak à regra de papel</h2></div>
+  <p>O Keycloak autentica os usuários e emite tokens JWT. A API configura o realm como autoridade e valida os tokens destinados à audiência <code>hexagonal-tasks-api</code>. O Swagger usa Authorization Code com PKCE, por meio do cliente dedicado <code>hexagonal-tasks-swagger</code>, para obter um token de usuário durante os testes locais.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 900 310" role="img" aria-label="Keycloak emite JWT com roles do cliente; API valida e mapeia role claim; Authorize permite ou nega endpoint">
+      <defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#426477"/></marker></defs>
+      <g font-family="Segoe UI,Arial" text-anchor="middle">
+        <rect x="25" y="62" width="210" height="130" rx="14" fill="#eaf2f7" stroke="#86a6ba" stroke-width="2"/><text x="130" y="97" font-size="20" font-weight="700" fill="#12304a">Keycloak</text><text x="130" y="124" font-size="13" fill="#425267">usuário e credenciais</text><text x="130" y="148" font-size="13" fill="#425267">resource_access.roles</text><text x="130" y="171" font-size="12" fill="#526174">Administrador / Usuario</text>
+        <rect x="345" y="42" width="210" height="170" rx="14" fill="#e7f5f3" stroke="#57a79f" stroke-width="2"/><text x="450" y="78" font-size="20" font-weight="700" fill="#145a58">API ASP.NET Core</text><text x="450" y="108" font-size="13" fill="#355c60">valida JWT</text><text x="450" y="132" font-size="13" fill="#355c60">OnTokenValidated lê</text><text x="450" y="154" font-size="13" fill="#355c60">resource_access do cliente</text><text x="450" y="183" font-size="12" fill="#526174">cria claims de Role</text>
+        <rect x="665" y="62" width="210" height="130" rx="14" fill="#fff4df" stroke="#d9a347" stroke-width="2"/><text x="770" y="97" font-size="20" font-weight="700" fill="#79500f">Autorização</text><text x="770" y="124" font-size="13" fill="#665639">[Authorize]</text><text x="770" y="148" font-size="13" fill="#665639">[Authorize(Roles=...)]</text><text x="770" y="171" font-size="12" fill="#665639">401 / 403 / execução</text>
+        <path d="M235 126H337" stroke="#426477" stroke-width="3" marker-end="url(#aa)"/><text x="286" y="112" font-size="12" fill="#526174">JWT assinado</text><path d="M555 126H657" stroke="#426477" stroke-width="3" marker-end="url(#aa)"/><text x="606" y="112" font-size="12" fill="#526174">Claims principal</text>
+        <rect x="172" y="245" width="556" height="43" rx="10" fill="#12304a"/><text x="450" y="272" font-size="14" fill="#fff">Delete exige Administrador; os demais endpoints exigem autenticação.</text>
+      </g>
+    </svg>
+    <figcaption>A role é definida no Keycloak como papel específico do cliente API; a aplicação faz o mapeamento para o formato de claims de papel esperado pelo ASP.NET Core.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>O middleware de autenticação valida o JWT recebido no cabeçalho <code>Authorization: Bearer</code>.</li>
+    <li>Em <code>OnTokenValidated</code>, o código lê a claim <code>resource_access</code>, procura <code>hexagonal-tasks-api.roles</code> e adiciona cada papel como claim <code>ClaimTypes.Role</code>.</li>
+    <li><code>[Authorize]</code> no controller exige usuário autenticado. Em <code>Delete</code>, <code>[Authorize(Roles = "Administrador")]</code> adiciona a verificação de papel.</li>
+  </ol>
+  <div class="grid">
+    <section class="card"><h3>401 Unauthorized</h3><p>Não há credencial válida para autenticar a chamada — por exemplo, token ausente ou inválido.</p></section>
+    <section class="card"><h3>403 Forbidden</h3><p>O token foi aceito, mas o usuário autenticado não satisfaz a regra de autorização, como <code>Usuario</code> ao tentar excluir.</p></section>
+  </div>
+  <p>Os testes manuais confirmaram a diferença: <code>usuario-teste</code> criou (201), listou (200) e concluiu (200), mas recebeu 403 ao excluir; <code>admin-teste</code> excluiu uma tarefa existente (204). Uma chamada administrativa a um identificador inexistente recebeu 404, mostrando que o papel permitiu chegar à lógica do endpoint, embora o recurso não existisse.</p>
+  <div class="footer"><span>HexagonalTasks · Orientação arquitetural · PostgreSQL</span><span>Morato Labs</span></div>
+</article>
+
+<article class="page">
+  <div class="section-head"><div class="kicker">06 · Evidências e concessões</div><h2>O que está demonstrado — e o que não está</h2></div>
+  <h3>Testes e evidências disponíveis</h3>
+  <p>Os projetos de teste exercitam os casos de uso e a entidade de domínio sem subir PostgreSQL ou Keycloak. A validação manual exercitou a API com os dois usuários de teste e confirmou os códigos HTTP da matriz de acesso. Esses resultados são evidências diferentes: testes unitários validam lógica isolada; chamadas manuais confirmam a integração observada no ambiente local, mas não substituem uma suíte automatizada de integração e autorização.</p>
+  <h3>Alternativas e escolhas</h3>
+  <div class="grid">
+    <section class="card"><h3>Persistência por contrato</h3><p>Os casos de uso usam <code>ITaskRepository</code>. A implementação em memória continua no código como alternativa didática, mas a composição ativa registrada em <code>Program.cs</code> é PostgreSQL.</p></section>
+    <section class="card"><h3>EF Core / PostgreSQL</h3><p>EF Core e Npgsql evitam escrever SQL manual para as operações básicas e tornam explícito o mapeamento objeto-relacional. Isso acrescenta dependências de framework dentro do adaptador.</p></section>
+    <section class="card"><h3>Segurança na borda HTTP</h3><p>Autenticação e autorização são aplicadas pela API. Os casos de uso não recebem diretamente o usuário autenticado; regras de acesso por recurso ou contexto de negócio exigiriam modelagem adicional.</p></section>
+    <section class="card"><h3>Mapeamento de roles específico</h3><p>O mapeamento lê o identificador do cliente Keycloak diretamente. É simples para demonstração, mas mudar realm, client ID ou formato do token pode exigir alteração e novo teste no código.</p></section>
+  </div>
+  <h3>Limites relevantes em relação a uma aplicação real</h3>
+  <p>O domínio e o conjunto de endpoints são intencionalmente pequenos. Não há autorização por proprietário da tarefa; qualquer usuário autenticado pode consultar e concluir tarefas. A validação de entrada e o tratamento de erros ainda são básicos. A configuração local de Keycloak usa HTTP e desabilita a exigência de metadados HTTPS; isso é uma conveniência de desenvolvimento, não uma configuração recomendada para produção. O guia técnico separado deverá explicar como configurar o ambiente sem versionar credenciais.</p>
+  <div class="callout"><strong>Leitura final:</strong> a evidência central da arquitetura é a separação entre intenção e mecanismo. A aplicação expressa o que precisa fazer através de casos de uso e de uma porta; Infrastructure traduz o contrato para EF Core/PostgreSQL; a API conecta os componentes e protege a entrada HTTP.</div>
+  <div class="footer"><span>HexagonalTasks · Orientação arquitetural · PostgreSQL</span><span>Morato Labs · Documento de portfólio</span></div>
+</article>
+</main>
+</body>
+</html>
